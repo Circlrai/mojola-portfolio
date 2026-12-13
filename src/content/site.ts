@@ -1,11 +1,11 @@
-import darleyStreetMarket from "@/assets/darley-street-market.jpg.asset.json";
-import mojolaVanguard from "@/assets/mojola-vanguard.png.asset.json";
-import blackHistoryMonth from "@/assets/black-history-month.jpg.asset.json";
-import alternateExperience from "@/assets/alternate-experience.jpg.asset.json";
-import mojolaPortrait from "@/assets/mojola-portrait.jpg.asset.json";
-import mojolaAtFestival from "@/assets/mojola-at-festival.jpg.asset.json";
-import bafaMarketStalls from "@/assets/bafa-market-stalls.jpg.asset.json";
-import mojolaHeroPortrait from "@/assets/mojola-hero-portrait.jpg.asset.json";
+import darleyStreetMarket from "@/assets/darley-street-market.jpg";
+import mojolaVanguard from "@/assets/mojola-vanguard.png";
+import blackHistoryMonth from "@/assets/black-history-month.jpg";
+import alternateExperience from "@/assets/alternate-experience.jpg";
+import mojolaPortrait from "@/assets/mojola-portrait.jpg";
+import mojolaAtFestival from "@/assets/mojola-at-festival.jpg";
+import bafaMarketStalls from "@/assets/bafa-market-stalls.jpg";
+import mojolaHeroPortrait from "@/assets/mojola-hero-portrait.jpg";
 
 /**
  * Site-wide editable content for Mojola Oni's portfolio.
@@ -23,18 +23,18 @@ export const site = {
     "I create and contribute to artistic experiences that celebrate culture, amplify underrepresented voices and connect communities through multidisciplinary storytelling.",
   /** Professional studio portrait, supplied by Mojolaoluwa Oni. */
   portrait: {
-    src: mojolaPortrait.url,
+    src: mojolaPortrait,
     alt: "Mojola Oni in a pale pink blazer, photographed in a studio",
   },
   /** Festival photograph shown on the About page. */
   eventPhoto: {
-    src: mojolaAtFestival.url,
+    src: mojolaAtFestival,
     alt: "Mojola Oni at an outdoor festival, posing with a colleague in front of a City Park canopy",
     credit: "Photograph · Baylinks",
   },
   /** Solo studio portrait shown as the Home page hero. */
   heroPhoto: {
-    src: mojolaHeroPortrait.url,
+    src: mojolaHeroPortrait,
     alt: "Mojola Oni in a pale pink blazer, photographed alone in a studio",
   },
 };
@@ -71,7 +71,7 @@ export const press: PressItem[] = [
     headline: "Bradford residents tell their stories through photography exhibition at Darley Street Market",
     publication: "Bradford Council",
     date: "4 November 2026",
-    image: darleyStreetMarket.url,
+    image: darleyStreetMarket,
     imageAlt: "Darley Street Market exterior with visitors and colourful bunting",
     imageCredit: "Darley Street Market · Image from Bradford Council’s news release",
     url: "https://news.bradford.gov.uk/press-releases/ab16a3aa-3f8e-4f65-90c9-b2c7b8d30f34/bradford-residents-tell-their-stories-through-photography-exhibition-at-darley-street-market",
@@ -80,7 +80,7 @@ export const press: PressItem[] = [
     headline: "Bradford celebrates black history month through arts, culture",
     publication: "The Sun Nigeria",
     date: "25 October 2026",
-    image: blackHistoryMonth.url,
+    image: blackHistoryMonth,
     imageAlt: "Three guests at the Bradford Black History Month celebration",
     imageCredit: "Image from The Sun Nigeria’s article",
     url: "https://thesun.ng/bradford-celebrates-black-history-month-through-arts-culture/",
@@ -89,7 +89,7 @@ export const press: PressItem[] = [
     headline: "How Mojola Oni turned events into creative pathway",
     publication: "Vanguard News",
     date: "14 September 2026",
-    image: mojolaVanguard.url,
+    image: mojolaVanguard,
     imageAlt: "Mojola Oni wearing a pale pink blazer",
     imageCredit: "Image from Vanguard News’s article",
     url: "https://www.vanguardngr.com/2026/09/how-mojola-oni-found-her-way-into-arts-and-culture/",
@@ -98,7 +98,7 @@ export const press: PressItem[] = [
     headline: "The Alternate Experience to transform Bradford’s St George’s Hall this October",
     publication: "The Sun Nigeria",
     date: "13 September 2026",
-    image: alternateExperience.url,
+    image: alternateExperience,
     imageAlt: "Performers onstage at The Alternate Experience",
     imageCredit: "Image from The Sun Nigeria’s article",
     url: "https://thesun.ng/the-alternate-experience-to-transform-bradfords-st-georges-hall-this-october/",
@@ -144,5 +144,5 @@ export const recognition = {
   /** Official award title — to be provided. */
   officialTitle: null as string | null,
   /** Award photograph — supplied by Mojola Oni. */
-  photo: bafaMarketStalls.url,
+  photo: bafaMarketStalls,
 };

@@ -1,12 +1,12 @@
-import taePerformance from "@/assets/tae-performance.jpg.asset.json";
-import bafaPerformance from "@/assets/bafa-performance.jpg.asset.json";
-import bafaKeynote from "@/assets/bafa-keynote.jpg.asset.json";
-import bafaGuests from "@/assets/bafa-guests.jpg.asset.json";
-import bafaPhotoCall from "@/assets/bafa-photo-call.jpg.asset.json";
-import drawWorkshop from "@/assets/draw-workshop.jpg.asset.json";
-import createToHealGroup from "@/assets/create-to-heal-group.jpg.asset.json";
-import expressionGroup from "@/assets/expression-in-redemption-group.jpg.asset.json";
-import blackWomenInBradford from "@/assets/black-women-in-bradford.jpg.asset.json";
+import taePerformance from "@/assets/tae-performance.jpg";
+import bafaPerformance from "@/assets/bafa-performance.jpg";
+import bafaKeynote from "@/assets/bafa-keynote.jpg";
+import bafaGuests from "@/assets/bafa-guests.jpg";
+import bafaPhotoCall from "@/assets/bafa-photo-call.jpg";
+import drawWorkshop from "@/assets/draw-workshop.jpg";
+import createToHealGroup from "@/assets/create-to-heal-group.jpg";
+import expressionGroup from "@/assets/expression-in-redemption-group.jpg";
+import blackWomenInBradford from "@/assets/black-women-in-bradford.jpg";
 
 /**
  * Structured, editable project content.
@@ -85,10 +85,10 @@ export const projects: Project[] = [
       "At the closing ceremony, Mojola received recognition for her contribution to the festival and its future.",
     ],
     gallery: [
-      { src: bafaPerformance.url, caption: "Musicians and singers performing on the outdoor BAFA stage" },
-      { src: bafaKeynote.url, caption: "A speaker addressing guests at the BAFA 2025 celebration" },
-      { src: bafaGuests.url, caption: "Guests seated at the festival banquet" },
-      { src: bafaPhotoCall.url, caption: "A group photograph in front of the backdrop of African nations" },
+      { src: bafaPerformance, caption: "Musicians and singers performing on the outdoor BAFA stage" },
+      { src: bafaKeynote, caption: "A speaker addressing guests at the BAFA 2025 celebration" },
+      { src: bafaGuests, caption: "Guests seated at the festival banquet" },
+      { src: bafaPhotoCall, caption: "A group photograph in front of the backdrop of African nations" },
       ...photos("BAFA 2025", 3).slice(1),
     ],
     videos: [{ title: "BAFA 2025 — festival video", url: null }],
@@ -159,7 +159,7 @@ export const projects: Project[] = [
       },
     ],
     gallery: [
-      { src: taePerformance.url, caption: "A lead singer and choir performing onstage at The Alternate Experience" },
+      { src: taePerformance, caption: "A lead singer and choir performing onstage at The Alternate Experience" },
       ...photos("TAE", 6).slice(1),
     ],
     videos: [{ title: "Joy Is Bitter (TAE 2023)", url: null }],
@@ -189,7 +189,7 @@ export const projects: Project[] = [
       "The event placed healing at the centre of its narrative, letting film and poetry speak to one another rather than sit side by side.",
     ],
     gallery: [
-      { src: createToHealGroup.url, caption: "A group photograph of participants at Create to Heal" },
+      { src: createToHealGroup, caption: "A group photograph of participants at Create to Heal" },
       ...photos("Create to Heal", 4).slice(1),
     ],
     videos: [{ title: "Create to Heal — event video", url: null }],
@@ -223,7 +223,7 @@ export const projects: Project[] = [
       "Accessible visual arts participation sits at the heart of the work: creating spaces where anyone can pick up a pencil and take part in their city's year of culture.",
     ],
     gallery: [
-      { src: drawWorkshop.url, caption: "Children and adults taking part in a drawing workshop at The DRAW! Tour" },
+      { src: drawWorkshop, caption: "Children and adults taking part in a drawing workshop at The DRAW! Tour" },
       ...photos("The DRAW! Tour", 4).slice(1),
     ],
     videos: [],
@@ -250,7 +250,7 @@ export const projects: Project[] = [
       "The event paired performance with reflective dialogue, giving audiences room both to experience the work and to respond to it.",
     ],
     gallery: [
-      { src: expressionGroup.url, caption: "Participants holding their artworks at Expression in Redemption" },
+      { src: expressionGroup, caption: "Participants holding their artworks at Expression in Redemption" },
       ...photos("Expression in Redemption", 4).slice(1),
     ],
     videos: [],
@@ -279,7 +279,7 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: blackWomenInBradford.url,
+        src: blackWomenInBradford,
         caption: "Three women at a Black Women in Bradford session, holding programme flyers in an auditorium",
       },
       ...photos("Black Women in Bradford", 4).slice(1),

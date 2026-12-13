@@ -7,15 +7,15 @@ describe("Confirmed press coverage", () => {
     "https://www.vanguardngr.com/2026/09/how-mojola-oni-found-her-way-into-arts-and-culture/",
     "https://thesun.ng/bradford-celebrates-black-history-month-through-arts-culture/",
     "https://thesun.ng/the-alternate-experience-to-transform-bradfords-st-georges-hall-this-october/",
-  ])("includes the supplied article %s with its hosted photograph", (url) => {
+  ])("includes the supplied article %s with its local photograph", (url) => {
     const article = press.find((item) => item.url === url);
     expect(article).toBeDefined();
-    expect(article?.image).toMatch(/^\/__l5e\/assets-v1\//);
+    expect(article?.image).toMatch(/^\/src\/assets\//);
   });
-  it("links to the supplied Bradford Council article with a hosted photo", () => {
+  it("links to the supplied Bradford Council article with a local photo", () => {
     const article = press.find((item) => item.url === "https://news.bradford.gov.uk/press-releases/ab16a3aa-3f8e-4f65-90c9-b2c7b8d30f34/bradford-residents-tell-their-stories-through-photography-exhibition-at-darley-street-market");
     expect(article).toBeDefined();
-    expect(article?.image).toMatch(/^\/__l5e\/assets-v1\/.+\/darley-street-market\.jpg$/);
+    expect(article?.image).toMatch(/^\/src\/assets\/darley-street-market\.jpg$/);
   });
 });
 
@@ -50,7 +50,7 @@ describe("Supplied photographs", () => {
   ])("uses the supplied photograph for %s", (slug, filename) => {
     const cover = getProject(slug)?.gallery[0];
     expect(cover?.src?.split("/").at(-1)).toBe(filename);
-    expect(cover?.src).toMatch(/^\/__l5e\/assets-v1\//);
+    expect(cover?.src).toMatch(/^\/src\/assets\//);
   });
 
   it("adds the three further BAFA photographs to the BAFA gallery", () => {
@@ -61,30 +61,30 @@ describe("Supplied photographs", () => {
     );
     for (const name of ["bafa-keynote.jpg", "bafa-guests.jpg", "bafa-photo-call.jpg"]) {
       const slot = bafa.gallery.find((m) => m.src?.endsWith(name));
-      expect(slot?.src).toMatch(/^\/__l5e\/assets-v1\//);
+      expect(slot?.src).toMatch(/^\/src\/assets\//);
       expect(slot?.caption.length).toBeGreaterThan(0);
     }
   });
 
   it("uses the studio portrait for the About page's 'Mojola at work' frame", () => {
-    expect(site.portrait.src).toMatch(/^\/__l5e\/assets-v1\/.+\/mojola-portrait\.jpg$/);
+    expect(site.portrait.src).toMatch(/^\/src\/assets\/mojola-portrait\.jpg$/);
     expect(site.portrait.alt).toContain("Mojola Oni");
   });
 
   it("keeps the festival photograph's photographer credit for the About page", () => {
-    expect(site.eventPhoto.src).toMatch(/^\/__l5e\/assets-v1\/.+\/mojola-at-festival\.jpg$/);
+    expect(site.eventPhoto.src).toMatch(/^\/src\/assets\/mojola-at-festival\.jpg$/);
     expect(site.eventPhoto.credit).toBe("Photograph · Baylinks");
   });
 
   it("uses the supplied solo studio portrait as the home page hero", () => {
-    expect(site.heroPhoto.src).toMatch(/^\/__l5e\/assets-v1\/.+\/mojola-hero-portrait\.jpg$/);
+    expect(site.heroPhoto.src).toMatch(/^\/src\/assets\/mojola-hero-portrait\.jpg$/);
     expect(site.heroPhoto.alt).toContain("Mojola Oni");
   });
 
   it("uses the supplied auditorium photograph for Black Women in Bradford", () => {
     const cover = getProject("black-women-in-bradford")?.gallery[0];
     expect(cover?.src?.split("/").at(-1)).toBe("black-women-in-bradford.jpg");
-    expect(cover?.src).toMatch(/^\/__l5e\/assets-v1\//);
+    expect(cover?.src).toMatch(/^\/src\/assets\//);
     expect(cover?.caption.length).toBeGreaterThan(0);
   });
 });
