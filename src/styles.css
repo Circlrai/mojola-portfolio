@@ -1,0 +1,213 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Remote fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — Mojola Oni
+ * Editorial sophistication meets Afro-contemporary minimalism.
+ * Ivory ground, deep-brown ink, terracotta accents, muted gold used sparingly.
+ */
+
+@theme inline {
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Brand tokens */
+  --color-ivory: var(--ivory);
+  --color-ivory-deep: var(--ivory-deep);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-ink: var(--terracotta-ink);
+  --color-umber: var(--umber);
+  --color-umber-soft: var(--umber-soft);
+  --color-gold: var(--gold);
+  --color-placeholder: var(--placeholder);
+  --color-placeholder-foreground: var(--placeholder-foreground);
+}
+
+:root {
+  --radius: 0.125rem;
+
+  --ivory: oklch(0.943 0.021 81.8);
+  --ivory-deep: oklch(0.905 0.028 78);
+  --terracotta: oklch(0.585 0.122 38.2);
+  --terracotta-ink: oklch(0.5 0.118 38);
+  --umber: oklch(0.336 0.041 44.6);
+  --umber-soft: oklch(0.45 0.035 50);
+  --gold: oklch(0.712 0.107 79);
+
+  --background: var(--ivory);
+  --foreground: var(--umber);
+  --card: oklch(0.965 0.016 82);
+  --card-foreground: var(--umber);
+  --popover: var(--ivory);
+  --popover-foreground: var(--umber);
+  --primary: var(--terracotta-ink);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--umber);
+  --secondary-foreground: var(--ivory);
+  --muted: var(--ivory-deep);
+  --muted-foreground: var(--umber-soft);
+  --accent: var(--gold);
+  --accent-foreground: var(--umber);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: var(--ivory);
+  --border: oklch(0.336 0.041 44.6 / 16%);
+  --input: oklch(0.336 0.041 44.6 / 24%);
+  --ring: var(--terracotta);
+
+  --placeholder: oklch(0.885 0.03 72);
+  --placeholder-foreground: var(--umber-soft);
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-frame: 0 30px 60px -30px oklch(0.336 0.041 44.6 / 35%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "kern";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
+
+  ::selection {
+    background: var(--terracotta);
+    color: var(--ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+  }
+}
+
+/* Small uppercase label used above sections */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terracotta-ink);
+}
+
+/* Large editorial display headline */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+/* Thin rule accent in muted gold */
+@utility rule-gold {
+  height: 1px;
+  background: var(--gold);
+}
+
+/* Animated underline link */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-editorial), color 0.3s;
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Labelled placeholder frame for media not yet supplied */
+@utility placeholder-frame {
+  position: relative;
+  background-color: var(--placeholder);
+  background-image:
+    repeating-linear-gradient(135deg, oklch(0.336 0.041 44.6 / 5%) 0 1px, transparent 1px 14px);
+  color: var(--placeholder-foreground);
+  overflow: hidden;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease-editorial), transform 0.9s var(--ease-editorial);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Image zoom on card hover */
+.zoom-media {
+  transition: transform 1.1s var(--ease-editorial);
+}
+.group:hover .zoom-media,
+.group:focus-visible .zoom-media {
+  transform: scale(1.04);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise {
+  animation: rise 1.1s var(--ease-editorial) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .reveal.is-visible { opacity: 1; transform: none; transition: none; }
+  .zoom-media, .group:hover .zoom-media { transform: none; transition: none; }
+  .animate-rise { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
